@@ -9,19 +9,24 @@ public class Main{
         Set<Integer> set = new HashSet<>();
         StringTokenizer st = new StringTokenizer(br.readLine());
         for(int i = 0; i < N; i++){
-            set.add(Integer.parseInt(st.nextToken()));
+            int num = Integer.parseInt(st.nextToken());
+            set.add(num);
         }
         
+        // 결과 판별
+        StringBuilder sb = new StringBuilder();
         int M = Integer.parseInt(br.readLine());
         st = new StringTokenizer(br.readLine());
-        
-        StringBuilder sb = new StringBuilder();
         for(int i = 0; i < M; i++){
-            int idx = Integer.parseInt(st.nextToken());
-            if(set.contains(idx)) sb.append(1+"\n");
-            else sb.append(0+"\n");
+            int num = Integer.parseInt(st.nextToken());
+            if(set.contains(num)){
+                sb.append(1+"\n");
+            }else{
+                sb.append(0+"\n");
+            } 
         }
-
+        
+        // 출력
         System.out.println(sb);
     }
 }

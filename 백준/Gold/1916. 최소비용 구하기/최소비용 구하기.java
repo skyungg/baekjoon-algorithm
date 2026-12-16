@@ -1,69 +1,74 @@
 import java.io.*;
 import java.util.*;
 
-public class Main{
+/*
+ * (구) A -> B 최소 비용구하기
+ * 이때, 가중치가 다 다름 -> 다익스트라.
+ * 출발지점 부터 bfs 돌리기.
+ * 이때, 각 위치 도달하는데 최소 거리 인지 확인하면서 갱신하기
+ * 최소 도착해도, pq가 끝날때까지 돌려야하지 않을까 싶음.
+ * */
+public class Main {
 	static int N, M;
-	static List<List<int []>> graph = new ArrayList<>();
-	public static void main(String [] args) throws IOException{
+	static List<List<int[]>> graph;
+	static int [] dis;
+	public static void main(String[] args) throws IOException{
+		// TODO Auto-generated method stub
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		int N = Integer.parseInt(br.readLine());
+		int M = Integer.parseInt(br.readLine());
 		
-		N = Integer.parseInt(br.readLine());
-		M = Integer.parseInt(br.readLine());
+		graph = new ArrayList<>();
+		for(int i = 0; i <= N; i++) graph.add(new ArrayList<>());
 		
-		for(int i = 0; i <= N; i++) {
-			graph.add(new ArrayList<>());
-		}
-		
+		StringTokenizer st;
 		for(int i = 0; i < M; i++) {
-			StringTokenizer st = new StringTokenizer(br.readLine());
-			int s = Integer.parseInt(st.nextToken());
-			int e = Integer.parseInt(st.nextToken());
-			int cost = Integer.parseInt(st.nextToken());
-			
-			graph.get(s).add(new int[] {e, cost});
+			st = new StringTokenizer(br.readLine());
+			int a = Integer.parseInt(st.nextToken());	// 출발
+			int b = Integer.parseInt(st.nextToken());	// 도착
+			int c = Integer.parseInt(st.nextToken());	// 비용
+
+			graph.get(a).add(new int [] {b, c});
 		}
 		
-		StringTokenizer st = new StringTokenizer(br.readLine());
-		int start = Integer.parseInt(st.nextToken());
-		int end = Integer.parseInt(st.nextToken());
+		st = new StringTokenizer(br.readLine());
+		int A = Integer.parseInt(st.nextToken());
+		int B = Integer.parseInt(st.nextToken());
 		
-		// 구현 및 출력
-		System.out.println(bfs(start, end));
+		dis = new int[N+1];
+		Arrays.fill(dis, Integer.MAX_VALUE);
+		dijkstra(A, B);
+		
+		// 정답 출력
+		System.out.println(dis[B]);
 		
 	}
 	
-	static int bfs(int start, int end) {
-		PriorityQueue<int []> pq = new PriorityQueue<>((a, b) -> a[1] - b[1]);	// 비용 기준 올림차순 정렬
+	static void dijkstra(int start, int end) {
+		PriorityQueue<int []> pq = new PriorityQueue<>((a, b) -> a[1]-b[1]);	// 거리 순으로 정렬?
 		
-		int [] arr = new int[N+1];
-		Arrays.fill(arr, Integer.MAX_VALUE);
-		arr[start] = 0;
-
-		pq.add(new int [] {start, 0});	// 현재 위치, 누적 비용
-		int minCost = Integer.MAX_VALUE;
+		dis[start] = 0;
+		pq.add(new int [] {start, 0});
 		
 		while(!pq.isEmpty()) {
 			int [] point = pq.poll();
-			if(point[1] > arr[point[0]]) continue;	// 구하지 않아도 이미 비용이 기존값보다 큼
 			
-			if(point[0] == end) {
-				minCost = point[1];
-				break;
+			if(point[1] > dis[point[0]]) continue;	// 이미 최솟값 조건을 만족하지 못함. -> 쓸모 없음.
+			if(point[0] == end) continue;
+			
+			List<int []> tmp = graph.get(point[0]);
+			for(int i = 0; i < tmp.size(); i++) {
+				int nextTarget = tmp.get(i)[0];	// 이동할 정점
+				int newDis = point[1] + tmp.get(i)[1];	// 해당 정점까지의 거리
+				
+				if(dis[nextTarget] > newDis) {
+					dis[nextTarget] = newDis;
+					pq.add(new int[] {nextTarget, newDis});
+				}
 			}
 			
-			List<int []> list = graph.get(point[0]);
-			
-			for(int i = 0; i < list.size(); i++) {
-				int [] curPoint = list.get(i);
-				
-				if(curPoint[1]+point[1] >= arr[curPoint[0]]) continue;
-				
-				arr[curPoint[0]] = curPoint[1]+point[1];
-				pq.add(new int [] {curPoint[0], arr[curPoint[0]]});			
-			}
 		}
 		
-		return minCost;
-		
 	}
+
 }

@@ -40,7 +40,7 @@ public class Main {
 				}
 			}
 		}
-		Collections.sort(result);	// 정렬
+		Collections.sort(result);
 		
 		// 출력
 		StringBuilder sb = new StringBuilder();
@@ -50,9 +50,9 @@ public class Main {
 	}
 	
 	static int bfs(int x, int y){
-		int count = 1;	// 현재 영역 개수
+		int count = 1;	
 		
-		visited[x][y] = true;	// 현재 위치 방문
+		visited[x][y] = true;	
 		Queue<int []> que = new LinkedList<>();
 		que.add(new int [] {x, y});
 		
